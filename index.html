@@ -490,10 +490,10 @@
     font-size: 13px;
   }
   .git-row:last-child { border-bottom: none; }
-  .git-icon { width: 28px; height: 28px; border-radius: 50%; background: var(--teal-50); display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--teal-600); flex-shrink: 0; }
+  .git-icon { width: 28px; height: 28px; border-radius: 50%; background: var(--teal-50); display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--teal-600); flex-shrink: 0; margin-top: 1px; }
   .git-msg { font-weight: 500; color: var(--text-1); }
   .git-meta { font-size: 11px; color: var(--text-3); margin-top: 2px; }
-  .git-sha { font-family: 'Courier New', monospace; background: var(--surface-2); padding: 1px 6px; border-radius: 4px; font-size: 11px; color: var(--text-3); border: 1px solid var(--border); margin-left: auto; }
+  .git-sha { font-family: 'Courier New', monospace; background: var(--surface-2); padding: 1px 6px; border-radius: 4px; font-size: 11px; color: var(--text-3); border: 1px solid var(--border); margin-left: auto; flex-shrink: 0; }
 
   /* ACCESSIBILITY / A11Y */
   .a11y-demo { padding: 1.5rem; display: flex; flex-direction: column; gap: .75rem; }
@@ -933,14 +933,14 @@
       &nbsp;&nbsp;<span class="ts-prop">id</span>: <span class="ts-type">number</span><br>
       &nbsp;&nbsp;<span class="ts-prop">label</span>: <span class="ts-type">string</span><br>
       &nbsp;&nbsp;<span class="ts-prop">isComplete</span>: <span class="ts-type">boolean</span><br>
-      &nbsp;&nbsp;<span class="ts-prop">validate</span>: (<span class="ts-prop">data</span>: <span class="ts-type">Partial</span>&lt;<span class="ts-type">Patient</span>&gt;) <span class="ts-keyword">=></span> <span class="ts-type">boolean</span><br>
+      &nbsp;&nbsp;<span class="ts-prop">validate</span>: (<span class="ts-prop">data</span>: <span class="ts-type">Partial</span>&lt;<span class="ts-type">Patient</span>&gt;) <span class="ts-keyword">=&gt;</span> <span class="ts-type">boolean</span><br>
       }<br><br>
-      <span class="ts-keyword">const</span> <span class="ts-func">useOnboarding</span> = (<span class="ts-prop">patientId</span>: <span class="ts-type">string</span>) <span class="ts-keyword">=></span> {<br>
+      <span class="ts-keyword">const</span> <span class="ts-func">useOnboarding</span> = (<span class="ts-prop">patientId</span>: <span class="ts-type">string</span>) <span class="ts-keyword">=&gt;</span> {<br>
       &nbsp;&nbsp;<span class="ts-keyword">const</span> [step, setStep] = useState&lt;<span class="ts-type">number</span>&gt;(<span class="ts-num">1</span>)<br>
       &nbsp;&nbsp;<span class="ts-keyword">const</span> [data, setData] = useState&lt;<span class="ts-type">Partial</span>&lt;<span class="ts-type">Patient</span>&gt;&gt;({})<br><br>
-      &nbsp;&nbsp;<span class="ts-keyword">const</span> <span class="ts-func">advance</span> = (<span class="ts-prop">stepData</span>: <span class="ts-type">Partial</span>&lt;<span class="ts-type">Patient</span>&gt;) <span class="ts-keyword">=></span> {<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;setData(prev <span class="ts-keyword">=></span> ({ ...prev, ...stepData }))<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;setStep(prev <span class="ts-keyword">=></span> prev + <span class="ts-num">1</span>)<br>
+      &nbsp;&nbsp;<span class="ts-keyword">const</span> <span class="ts-func">advance</span> = (<span class="ts-prop">stepData</span>: <span class="ts-type">Partial</span>&lt;<span class="ts-type">Patient</span>&gt;): <span class="ts-type">void</span> <span class="ts-keyword">=&gt;</span> {<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;setData(prev <span class="ts-keyword">=&gt;</span> ({ ...prev, ...stepData }))<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;setStep(prev <span class="ts-keyword">=&gt;</span> prev + <span class="ts-num">1</span>)<br>
       &nbsp;&nbsp;}<br><br>
       &nbsp;&nbsp;<span class="ts-keyword">return</span> { step, data, advance }<br>
       }
@@ -998,55 +998,138 @@
     </div>
 
     <div>
-      <p class="section-title">08 — Code quality & testing</p>
-      <div class="card">
+      <p class="section-title">08 — Accessibility · WCAG 2.1 AA</p>
+      <div class="card" style="padding:0">
         <div class="a11y-demo">
           <div class="a11y-row">
             <div class="a11y-check pass">✓</div>
-            <div>
-              <p class="a11y-label">WCAG 2.1 Level AA compliant</p>
-              <p class="a11y-desc">Full keyboard navigation, screen reader tested</p>
-            </div>
+            <div><p class="a11y-label">Color contrast ratio 7.2:1</p><p class="a11y-desc">All text meets AA standard</p></div>
           </div>
           <div class="a11y-row">
             <div class="a11y-check pass">✓</div>
-            <div>
-              <p class="a11y-label">TypeScript strict mode</p>
-              <p class="a11y-desc">Zero implicit any, full type safety</p>
-            </div>
+            <div><p class="a11y-label">Keyboard navigation</p><p class="a11y-desc">Full tab order on all form elements</p></div>
           </div>
           <div class="a11y-row">
             <div class="a11y-check pass">✓</div>
-            <div>
-              <p class="a11y-label">Unit test coverage 85%+</p>
-              <p class="a11y-desc">Jest + React Testing Library</p>
-            </div>
+            <div><p class="a11y-label">ARIA labels on all inputs</p><p class="a11y-desc">Screen reader tested with NVDA</p></div>
           </div>
           <div class="a11y-row">
             <div class="a11y-check pass">✓</div>
-            <div>
-              <p class="a11y-label">Mobile-first responsive</p>
-              <p class="a11y-desc">Tested on iPhone SE to 4K desktop</p>
-            </div>
+            <div><p class="a11y-label">Error messages linked to inputs</p><p class="a11y-desc">Via aria-describedby</p></div>
+          </div>
+          <div class="a11y-row">
+            <div class="a11y-check warn">!</div>
+            <div><p class="a11y-label">Reduced motion</p><p class="a11y-desc">prefers-reduced-motion respected — in progress</p></div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- FOOTER -->
+  <!-- RESPONSIVE -->
+  <p class="section-title">09 — Responsive · Mobile-first layout</p>
+  <div class="card" style="padding:0;margin-bottom:2rem">
+    <div class="breakpoint-demo">
+      <!-- Desktop -->
+      <div style="flex:3">
+        <div class="bp-frame">
+          <div class="bp-bar"><div class="bp-dot"></div><div class="bp-dot"></div><div class="bp-dot"></div></div>
+          <div class="bp-content" style="display:grid;grid-template-columns:80px 1fr;gap:4px;padding:8px">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div class="bp-row" style="height:6px"></div>
+              <div class="bp-row" style="height:6px"></div>
+              <div class="bp-row" style="height:6px"></div>
+              <div class="bp-row" style="height:6px"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div class="bp-row" style="height:6px;background:var(--teal-50)"></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px">
+                <div class="bp-row" style="height:32px;background:var(--surface-2);border-radius:4px"></div>
+                <div class="bp-row" style="height:32px;background:var(--surface-2);border-radius:4px"></div>
+                <div class="bp-row" style="height:32px;background:var(--surface-2);border-radius:4px"></div>
+              </div>
+              <div class="bp-row"></div>
+              <div class="bp-row" style="width:80%"></div>
+            </div>
+          </div>
+        </div>
+        <p class="bp-label">Desktop ≥ 1024px</p>
+      </div>
+      <!-- Tablet -->
+      <div style="flex:2">
+        <div class="bp-frame">
+          <div class="bp-bar"><div class="bp-dot"></div><div class="bp-dot"></div><div class="bp-dot"></div></div>
+          <div class="bp-content" style="display:flex;flex-direction:column;gap:4px">
+            <div class="bp-row" style="height:6px;background:var(--teal-50)"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+              <div class="bp-row" style="height:28px;background:var(--surface-2);border-radius:4px"></div>
+              <div class="bp-row" style="height:28px;background:var(--surface-2);border-radius:4px"></div>
+            </div>
+            <div class="bp-row"></div>
+            <div class="bp-row" style="width:70%"></div>
+            <div class="bp-row" style="width:60%"></div>
+          </div>
+        </div>
+        <p class="bp-label">Tablet 768–1023px</p>
+      </div>
+      <!-- Mobile -->
+      <div style="flex:1">
+        <div class="bp-frame" style="border-radius:8px">
+          <div class="bp-bar" style="height:20px"><div class="bp-dot" style="width:4px;height:4px"></div></div>
+          <div class="bp-content" style="display:flex;flex-direction:column;gap:3px">
+            <div class="bp-row" style="background:var(--teal-50)"></div>
+            <div class="bp-row" style="height:22px;background:var(--surface-2);border-radius:3px"></div>
+            <div class="bp-row"></div>
+            <div class="bp-row" style="width:80%"></div>
+            <div class="bp-row" style="background:var(--teal-400);height:18px;border-radius:3px"></div>
+          </div>
+        </div>
+        <p class="bp-label">Mobile &lt;768px</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER CTA -->
   <div class="footer-strip">
     <div>
-      <h4>Ready to see it in action?</h4>
-      <p>Fully responsive, accessible frontend portfolio built with clean code standards.</p>
+      <h4>Ready to build digital health products that matter</h4>
+      <p>All demos above are fully responsive, accessible, and written with clean, typed code.</p>
     </div>
-   <div class="footer-cta-group">
-    <a href="https://github.com/TheAdmanCross/wellster-frontend-demo" class="btn-ghost">View on GitHub</a>
-    <button class="btn-primary">Get in touch</button>
+    <div class="footer-cta-group">
+      <button class="btn-ghost" onclick="window.open('https://github.com/TheAdmanCross/wellsterheath-demo', '_blank')">View source code</button>
+      <button class="btn-primary" onclick="window.location.href='mailto:contact@wellsterhealth.com'">Contact Us →</button>
     </div>
   </div>
 
 </main>
+
+<script>
+  document.querySelectorAll('.choice-card').forEach(card => {
+    card.addEventListener('click', () => {
+      card.classList.toggle('selected')
+    })
+  })
+
+  document.querySelectorAll('.pm-option').forEach(option => {
+    option.addEventListener('click', () => {
+      document.querySelectorAll('.pm-option').forEach(o => o.classList.remove('selected'))
+      option.classList.add('selected')
+    })
+  })
+
+  const slider = document.querySelector('.slider-group input[type=range]')
+  const sliderLabel = document.querySelector('.slider-group label span')
+  if (slider && sliderLabel) {
+    slider.addEventListener('input', (e) => {
+      sliderLabel.textContent = `${e.target.value} / 10`
+    })
+  }
+
+  document.querySelectorAll('.form-group input, .form-group select').forEach(el => {
+    el.addEventListener('focus', () => el.style.outline = '2px solid #1D9E75')
+    el.addEventListener('blur', () => el.style.outline = '')
+  })
+</script>
 
 </body>
 </html>
