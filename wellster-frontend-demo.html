@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wellster — Frontend Engineering Demo</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal-50: #E1F5EE;
+    --teal-100: #9FE1CB;
+    --teal-400: #1D9E75;
+    --teal-600: #0F6E56;
+    --teal-800: #085041;
+    --gray-100: #D3D1C7;
+    --gray-200: #B4B2A9;
+    --gray-400: #888780;
+    --gray-600: #5F5E5A;
+    --gray-800: #444441;
+    --gray-900: #2C2C2A;
+    --blue-50: #E6F1FB;
+    --blue-400: #378ADD;
+    --blue-600: #185FA5;
+    --blue-800: #0C447C;
+    --surface: #FFFFFF;
+    --surface-2: #F7F7F5;
+    --border: rgba(0,0,0,0.1);
+    --text-1: #1a1a18;
+    --text-2: #5F5E5A;
+    --text-3: #888780;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --font: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+  }
+
+  body {
+    font-family: var(--font);
+    background: var(--surface-2);
+    color: var(--text-1);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  .nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo-mark {
+    width: 32px; height: 32px; background: var(--teal-400);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 13px; letter-spacing: -0.5px;
+  }
+  .nav-logo-text { font-size: 15px; font-weight: 600; color: var(--text-1); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 13px; color: var(--text-2); text-decoration: none;
+    transition: color .15s;
+  }
+  .nav-links a:hover { color: var(--teal-400); }
+  .nav-cta {
+    background: var(--teal-400); color: #fff; border: none;
+    padding: 7px 18px; border-radius: var(--radius-sm);
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    transition: background .15s;
+  }
+  .nav-cta:hover { background: var(--teal-600); }
+
+  /* LAYOUT */
+  .page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+  /* HERO */
+  .hero {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    padding: 3rem 2.5rem;
+    margin-bottom: 2rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--teal-50); color: var(--teal-600);
+    font-size: 12px; font-weight: 500; padding: 4px 10px;
+    border-radius: 99px; margin-bottom: 1rem; letter-spacing: .3px;
+  }
+  .hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 600; line-height: 1.2; margin-bottom: .75rem; color: var(--text-1); }
+  .hero h1 span { color: var(--teal-400); }
+  .hero p { font-size: 15px; color: var(--text-2); max-width: 520px; }
+  .hero-skills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1.25rem; }
+  .skill-badge {
+    font-size: 11px; font-weight: 500; padding: 4px 10px;
+    border-radius: 99px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text-2);
+  }
+  .hero-visual {
+    background: var(--gray-900);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    min-width: 240px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .code-line { display: block; }
+  .c-purple { color: #AFA9EC; }
+  .c-teal-code { color: #5DCAA5; }
+  .c-amber { color: #EF9F27; }
+  .c-gray-c { color: #888780; }
+  .c-white { color: #E8E8E4; }
+
+  /* SECTION TITLES */
+  .section-title {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 1.2px; color: var(--text-3); margin-bottom: 1rem;
+  }
+
+  /* CARD GRID */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+  }
+  .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
+  .card-icon {
+    width: 36px; height: 36px; border-radius: var(--radius-sm);
+    background: var(--teal-50); color: var(--teal-600);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; flex-shrink: 0;
+  }
+  .card h3 { font-size: 15px; font-weight: 600; }
+  .card p { font-size: 13px; color: var(--text-2); }
+
+  /* ONBOARDING FLOW */
+  .onboard-wrap {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .onboard-header {
+    background: var(--teal-50);
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .onboard-header h3 { font-size: 14px; font-weight: 600; color: var(--teal-800); }
+  .onboard-header span { font-size: 12px; color: var(--teal-600); }
+  .steps-track {
+    display: flex;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    gap: 0;
+  }
+  .step {
+    display: flex; align-items: center; flex: 1;
+    font-size: 12px; font-weight: 500; color: var(--text-3);
+    position: relative;
+  }
+  .step::after {
+    content: '';
+    position: absolute;
+    top: 13px; left: calc(26px + 6px);
+    right: -6px;
+    height: 1px;
+    background: var(--border);
+  }
+  .step:last-child::after { display: none; }
+  .step-dot {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; margin-right: 8px;
+    flex-shrink: 0; background: var(--surface); z-index: 1;
+  }
+  .step.active { color: var(--teal-600); }
+  .step.active .step-dot { border-color: var(--teal-400); background: var(--teal-400); color: #fff; }
+  .step.done .step-dot { border-color: var(--teal-400); background: var(--teal-50); color: var(--teal-600); }
+  .step.done { color: var(--teal-600); }
+  .step-label { white-space: nowrap; }
+
+  .form-area { padding: 1.5rem; }
+  .form-title { font-size: 16px; font-weight: 600; margin-bottom: .3rem; }
+  .form-subtitle { font-size: 13px; color: var(--text-2); margin-bottom: 1.5rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group label { font-size: 12px; font-weight: 500; color: var(--text-2); }
+  .form-group input, .form-group select {
+    height: 38px; padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-size: 14px; color: var(--text-1);
+    transition: border-color .15s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--teal-400); }
+  .form-group input.error { border-color: #E24B4A; }
+  .field-error { font-size: 11px; color: #A32D2D; }
+  .form-actions {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .btn-ghost {
+    background: none; border: 1px solid var(--border);
+    padding: 7px 18px; border-radius: var(--radius-sm);
+    font-size: 13px; color: var(--text-2); cursor: pointer;
+    transition: border-color .15s, color .15s;
+  }
+  .btn-ghost:hover { border-color: var(--gray-400); color: var(--text-1); }
+  .btn-primary {
+    background: var(--teal-400); color: #fff; border: none;
+    padding: 8px 22px; border-radius: var(--radius-sm);
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    transition: background .15s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .btn-primary:hover { background: var(--teal-600); }
+
+  /* PATIENT DASHBOARD */
+  .dashboard-wrap {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .dashboard-sidebar {
+    background: var(--gray-900);
+    padding: 1.25rem;
+    min-height: 380px;
+  }
+  .dashboard-layout { display: grid; grid-template-columns: 200px 1fr; }
+  .dash-logo { color: var(--teal-100); font-weight: 700; font-size: 14px; margin-bottom: 1.5rem; }
+  .dash-nav { display: flex; flex-direction: column; gap: 3px; }
+  .dash-nav-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--gray-400);
+    padding: 7px 10px; border-radius: var(--radius-sm);
+    cursor: pointer; transition: all .15s;
+  }
+  .dash-nav-item:hover { background: rgba(255,255,255,.06); color: var(--gray-200); }
+  .dash-nav-item.active { background: rgba(29,158,117,.15); color: var(--teal-100); }
+  .dash-nav-item .icon { font-size: 15px; }
+  .dashboard-main { padding: 1.5rem; }
+  .dash-greeting { font-size: 18px; font-weight: 600; margin-bottom: .25rem; }
+  .dash-sub { font-size: 13px; color: var(--text-2); margin-bottom: 1.25rem; }
+  .metric-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-bottom: 1.25rem; }
+  .metric-card {
+    background: var(--surface-2); border-radius: var(--radius-md);
+    padding: .9rem; border: 1px solid var(--border);
+  }
+  .metric-label { font-size: 11px; color: var(--text-3); font-weight: 500; margin-bottom: .25rem; }
+  .metric-value { font-size: 22px; font-weight: 600; color: var(--text-1); }
+  .metric-unit { font-size: 12px; color: var(--text-3); font-weight: 400; }
+  .metric-delta { font-size: 11px; margin-top: 3px; }
+  .delta-up { color: var(--teal-400); }
+  .delta-down { color: #A32D2D; }
+  .upcoming-section h4 { font-size: 13px; font-weight: 600; margin-bottom: .75rem; }
+  .appointment-card {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--blue-50); border-radius: var(--radius-md);
+    padding: .75rem 1rem; border: 1px solid rgba(55,138,221,.15);
+  }
+  .appt-date-block {
+    text-align: center; background: var(--blue-400); color: #fff;
+    border-radius: var(--radius-sm); padding: 4px 10px; min-width: 46px;
+  }
+  .appt-month { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+  .appt-day { font-size: 20px; font-weight: 700; line-height: 1; }
+  .appt-info h5 { font-size: 13px; font-weight: 600; color: var(--blue-800); }
+  .appt-info p { font-size: 12px; color: var(--blue-600); margin-top: 2px; }
+  .appt-badge {
+    margin-left: auto; background: #fff; border: 1px solid rgba(55,138,221,.25);
+    border-radius: 99px; padding: 3px 10px; font-size: 11px; color: var(--blue-600); font-weight: 500;
+  }
+
+  /* CHECKOUT */
+  .checkout-wrap {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .checkout-layout { display: grid; grid-template-columns: 1fr 360px; }
+  .checkout-main { padding: 1.5rem; border-right: 1px solid var(--border); }
+  .checkout-sidebar { padding: 1.5rem; background: var(--surface-2); }
+  .checkout-section-head { font-size: 14px; font-weight: 600; margin-bottom: 1rem; color: var(--text-1); }
+  .payment-methods { display: flex; gap: .75rem; margin-bottom: 1.25rem; }
+  .pm-option {
+    flex: 1; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    padding: .65rem .75rem; cursor: pointer; transition: border-color .15s;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 13px; color: var(--text-2);
+  }
+  .pm-option.selected { border-color: var(--teal-400); color: var(--teal-600); background: var(--teal-50); }
+  .card-number-field {
+    display: flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 0 12px; height: 42px; margin-bottom: .75rem;
+    background: var(--surface);
+  }
+  .card-number-field span { font-size: 14px; color: var(--text-3); flex: 1; }
+  .card-brands { display: flex; gap: 4px; }
+  .brand-pill {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 4px; padding: 2px 6px; font-size: 10px;
+    font-weight: 700; color: var(--text-3);
+  }
+  .order-line {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; padding: .5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .order-line:last-of-type { border-bottom: none; }
+  .order-line .label { color: var(--text-2); }
+  .order-total {
+    display: flex; justify-content: space-between;
+    font-size: 15px; font-weight: 600; margin-top: .75rem;
+    padding-top: .75rem; border-top: 2px solid var(--border);
+  }
+  .trust-signals { display: flex; flex-direction: column; gap: .5rem; margin-top: 1.25rem; }
+  .trust-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-3); }
+  .trust-icon { color: var(--teal-400); font-size: 14px; }
+
+  /* MEDICAL FORM */
+  .med-form-wrap {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+  .med-form-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: .75rem;
+  }
+  .form-header-icon {
+    width: 38px; height: 38px; background: #FCEBEB;
+    border-radius: var(--radius-sm); display: flex;
+    align-items: center; justify-content: center;
+    color: #A32D2D; font-size: 18px;
+  }
+  .med-form-body { padding: 1.5rem; }
+  .alert-box {
+    background: #FAEEDA; border: 1px solid rgba(186,117,23,.25);
+    border-radius: var(--radius-sm); padding: .75rem 1rem;
+    font-size: 13px; color: #633806; margin-bottom: 1.25rem;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .5rem; margin-bottom: 1rem; }
+  .choice-card {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: .75rem; cursor: pointer;
+    transition: all .15s; text-align: center;
+    font-size: 13px; color: var(--text-2); font-weight: 500;
+  }
+  .choice-card:hover { border-color: var(--teal-400); color: var(--teal-600); }
+  .choice-card.selected { border-color: var(--teal-400); background: var(--teal-50); color: var(--teal-600); }
+  .choice-card .choice-icon { font-size: 22px; margin-bottom: 5px; }
+  .slider-group { margin-bottom: 1.25rem; }
+  .slider-group label { font-size: 12px; font-weight: 500; color: var(--text-2); display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .slider-group input[type=range] { width: 100%; accent-color: var(--teal-400); }
+  .slider-marks { display: flex; justify-content: space-between; margin-top: 3px; }
+  .slider-marks span { font-size: 10px; color: var(--text-3); }
+
+  /* PRODUCT PAGE */
+  .product-wrap {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .product-layout { display: grid; grid-template-columns: 1fr 1fr; }
+  .product-image-area {
+    background: var(--teal-50);
+    padding: 2.5rem;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 300px;
+  }
+  .product-mock-image {
+    width: 130px; height: 200px;
+    background: linear-gradient(160deg, #fff 60%, var(--teal-100));
+    border-radius: 12px;
+    border: 1px solid var(--teal-100);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 4px 24px rgba(29,158,117,.12);
+    position: relative;
+  }
+  .product-label {
+    position: absolute; top: -12px; right: -12px;
+    background: var(--teal-400); color: #fff;
+    font-size: 10px; font-weight: 700; padding: 4px 8px;
+    border-radius: 99px; letter-spacing: .4px;
+  }
+  .product-image-dots { display: flex; gap: 6px; position: absolute; bottom: -28px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal-100); }
+  .dot.active { background: var(--teal-400); }
+  .product-info { padding: 2rem 1.75rem; }
+  .product-category { font-size: 11px; font-weight: 600; color: var(--teal-400); letter-spacing: 1px; text-transform: uppercase; margin-bottom: .5rem; }
+  .product-name { font-size: 1.4rem; font-weight: 700; margin-bottom: .5rem; line-height: 1.2; }
+  .product-desc { font-size: 13px; color: var(--text-2); margin-bottom: 1rem; line-height: 1.65; }
+  .rating-row { display: flex; align-items: center; gap: 8px; margin-bottom: 1rem; }
+  .stars { color: #EF9F27; font-size: 14px; letter-spacing: 1px; }
+  .rating-label { font-size: 12px; color: var(--text-3); }
+  .product-features { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1.25rem; }
+  .feature-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+  .feature-check { width: 18px; height: 18px; background: var(--teal-50); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--teal-600); flex-shrink: 0; }
+  .price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 1.25rem; }
+  .price-current { font-size: 1.6rem; font-weight: 700; color: var(--text-1); }
+  .price-period { font-size: 12px; color: var(--text-3); }
+  .price-old { font-size: 14px; color: var(--text-3); text-decoration: line-through; }
+  .add-to-cart {
+    width: 100%; background: var(--teal-400); color: #fff; border: none;
+    padding: 12px; border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: background .15s;
+  }
+  .add-to-cart:hover { background: var(--teal-600); }
+
+  /* TYPESCRIPT SNIPPET */
+  .ts-block {
+    background: var(--gray-900);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255,255,255,.06);
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .ts-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .65rem 1rem; border-bottom: 1px solid rgba(255,255,255,.08);
+    background: rgba(255,255,255,.04);
+  }
+  .ts-header-left { display: flex; align-items: center; gap: 8px; }
+  .window-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .wd-red { background: #FF5F57; }
+  .wd-yellow { background: #FEBC2E; }
+  .wd-green { background: #28C840; }
+  .ts-filename { font-size: 12px; color: rgba(255,255,255,.4); font-family: 'Courier New', monospace; }
+  .ts-badge { background: var(--blue-600); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; letter-spacing: .3px; }
+  .ts-code {
+    padding: 1.25rem 1.5rem;
+    font-family: 'Courier New', monospace;
+    font-size: 13px; line-height: 2;
+    overflow-x: auto;
+    color: #C8C6C0;
+  }
+  .ts-comment { color: #8A9BA8; }
+  .ts-keyword { color: #AFA9EC; }
+  .ts-type { color: #5DCAA5; }
+  .ts-string { color: #EF9F27; }
+  .ts-func { color: #9FE1CB; }
+  .ts-prop { color: #F0EEE8; }
+  .ts-num { color: #F0997B; }
+
+  /* GIT SECTION */
+  .git-card { padding: 1.5rem; }
+  .git-row {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: .65rem 0; border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .git-row:last-child { border-bottom: none; }
+  .git-icon { width: 28px; height: 28px; border-radius: 50%; background: var(--teal-50); display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--teal-600); flex-shrink: 0; margin-top: 1px; }
+  .git-msg { font-weight: 500; color: var(--text-1); }
+  .git-meta { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+  .git-sha { font-family: 'Courier New', monospace; background: var(--surface-2); padding: 1px 6px; border-radius: 4px; font-size: 11px; color: var(--text-3); border: 1px solid var(--border); margin-left: auto; flex-shrink: 0; }
+
+  /* ACCESSIBILITY / A11Y */
+  .a11y-demo { padding: 1.5rem; display: flex; flex-direction: column; gap: .75rem; }
+  .a11y-row { display: flex; align-items: center; gap: 12px; }
+  .a11y-check { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+  .pass { background: #EAF3DE; color: #3B6D11; }
+  .warn { background: #FAEEDA; color: #633806; }
+  .a11y-label { font-size: 13px; color: var(--text-1); }
+  .a11y-desc { font-size: 11px; color: var(--text-3); }
+
+  /* RESPONSIVE DEMO */
+  .breakpoint-demo { display: flex; gap: .75rem; padding: 1.5rem; align-items: flex-end; }
+  .bp-frame { border: 2px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+  .bp-bar { background: var(--teal-400); height: 28px; display: flex; align-items: center; padding: 0 8px; gap: 4px; }
+  .bp-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.5); }
+  .bp-content { background: var(--surface-2); padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .bp-row { background: var(--surface); border-radius: 3px; height: 8px; }
+  .bp-label { font-size: 10px; color: var(--text-3); text-align: center; margin-top: 6px; font-weight: 500; }
+
+  /* FOOTER STRIP */
+  .footer-strip {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-strip h4 { font-size: 15px; font-weight: 600; }
+  .footer-strip p { font-size: 13px; color: var(--text-2); }
+  .footer-cta-group { display: flex; gap: .75rem; }
+
+  @media (max-width: 700px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .dashboard-layout { grid-template-columns: 1fr; }
+    .dashboard-sidebar { min-height: auto; padding: .75rem 1rem; }
+    .dash-nav { flex-direction: row; flex-wrap: wrap; }
+    .checkout-layout { grid-template-columns: 1fr; }
+    .checkout-sidebar { border-top: 1px solid var(--border); }
+    .product-layout { grid-template-columns: 1fr; }
+    .product-image-area { min-height: 200px; }
+    .form-row { grid-template-columns: 1fr; }
+    .metric-row { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="nav-logo-mark">W</div>
+    <span class="nav-logo-text">Wellster</span>
+  </div>
+  <div class="nav-links">
+    <a href="#">Medical Excellence</a>
+    <a href="#">Brands</a>
+    <a href="#">Newsroom</a>
+    <a href="#">Career</a>
+  </div>
+  <button class="nav-cta">Get started</button>
+</nav>
+
+<main class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-eyebrow">
+        ⚕ Frontend Engineering Portfolio · Wellster Healthtech
+      </div>
+      <h1>Fast, accessible, and reliable<br><span>digital healthcare interfaces</span></h1>
+      <p>Onboarding flows, medical forms, patient dashboards, checkout journeys, and product pages — built with clean, typed, responsive code.</p>
+      <div class="hero-skills">
+        <span class="skill-badge">HTML5</span>
+        <span class="skill-badge">CSS3</span>
+        <span class="skill-badge">JavaScript</span>
+        <span class="skill-badge">React</span>
+        <span class="skill-badge">TypeScript</span>
+        <span class="skill-badge">Responsive</span>
+        <span class="skill-badge">Accessible</span>
+        <span class="skill-badge">Git</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <span class="code-line"><span class="c-purple">const</span> <span class="c-teal-code">PatientCard</span> = <span class="c-purple">({</span> patient <span class="c-purple">}</span>) <span class="c-purple">=></span> {</span>
+      <span class="code-line">  <span class="c-purple">const</span> [loading, setLoading] = useState(<span class="c-amber">false</span>)</span>
+      <span class="code-line"></span>
+      <span class="code-line">  <span class="c-purple">return</span> (</span>
+      <span class="code-line">    <span class="c-teal-code">&lt;Card</span> <span class="c-amber">aria-label</span>=<span class="c-teal-code">"Patient"</span>&gt;</span>
+      <span class="code-line">      <span class="c-teal-code">&lt;Avatar</span> <span class="c-amber">name</span>={patient.name} <span class="c-teal-code">/&gt;</span></span>
+      <span class="code-line">      <span class="c-teal-code">&lt;Status</span> <span class="c-amber">status</span>={patient.status} <span class="c-teal-code">/&gt;</span></span>
+      <span class="code-line">    <span class="c-teal-code">&lt;/Card&gt;</span></span>
+      <span class="code-line">  )</span>
+      <span class="code-line">}</span>
+    </div>
+  </section>
+
+  <!-- 1. PATIENT ONBOARDING FLOW -->
+  <p class="section-title">01 — Patient Onboarding Flow</p>
+  <div class="onboard-wrap">
+    <div class="onboard-header">
+      <h3>Create your health account</h3>
+      <span>Step 2 of 4</span>
+    </div>
+    <div class="steps-track">
+      <div class="step done">
+        <div class="step-dot">✓</div>
+        <span class="step-label">Account</span>
+      </div>
+      <div class="step active">
+        <div class="step-dot">2</div>
+        <span class="step-label">Personal details</span>
+      </div>
+      <div class="step">
+        <div class="step-dot">3</div>
+        <span class="step-label">Medical history</span>
+      </div>
+      <div class="step">
+        <div class="step-dot">4</div>
+        <span class="step-label">Confirm</span>
+      </div>
+    </div>
+    <div class="form-area">
+      <p class="form-title">Tell us about yourself</p>
+      <p class="form-subtitle">This helps your doctor give you the best possible care.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First name</label>
+          <input type="text" id="fname" value="Maria" />
+        </div>
+        <div class="form-group">
+          <label for="lname">Last name</label>
+          <input type="text" id="lname" value="Hofmann" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dob">Date of birth</label>
+          <input type="date" id="dob" value="1988-03-14" />
+        </div>
+        <div class="form-group">
+          <label for="gender">Biological sex</label>
+          <select id="gender">
+            <option>Female</option>
+            <option>Male</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" value="+49 89 123 456 78" />
+        </div>
+        <div class="form-group">
+          <label for="postcode">Postcode</label>
+          <input type="text" id="postcode" class="error" value="800" />
+          <span class="field-error">Please enter a valid German postcode (e.g. 80331)</span>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-ghost">← Back</button>
+      <button class="btn-primary">Save and continue →</button>
+    </div>
+  </div>
+
+  <!-- 2. PATIENT DASHBOARD -->
+  <p class="section-title">02 — Patient Dashboard</p>
+  <div class="dashboard-wrap">
+    <div class="dashboard-layout">
+      <div class="dashboard-sidebar">
+        <div class="dash-logo">Wellster</div>
+        <nav class="dash-nav">
+          <div class="dash-nav-item active">
+            <span class="icon">⊞</span> Overview
+          </div>
+          <div class="dash-nav-item">
+            <span class="icon">📋</span> Treatment plan
+          </div>
+          <div class="dash-nav-item">
+            <span class="icon">🩺</span> Consultations
+          </div>
+          <div class="dash-nav-item">
+            <span class="icon">💊</span> Prescriptions
+          </div>
+          <div class="dash-nav-item">
+            <span class="icon">📊</span> Progress
+          </div>
+          <div class="dash-nav-item">
+            <span class="icon">💬</span> Messages
+          </div>
+          <div class="dash-nav-item">
+            <span class="icon">⚙</span> Settings
+          </div>
+        </nav>
+      </div>
+      <div class="dashboard-main">
+        <p class="dash-greeting">Good morning, Maria 👋</p>
+        <p class="dash-sub">Week 8 of your GoSpring weight management programme.</p>
+        <div class="metric-row">
+          <div class="metric-card">
+            <div class="metric-label">Current weight</div>
+            <div class="metric-value">74.2 <span class="metric-unit">kg</span></div>
+            <div class="metric-delta delta-down">↓ 3.4 kg this month</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">BMI</div>
+            <div class="metric-value">24.1</div>
+            <div class="metric-delta delta-up">↑ Healthy range</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Adherence</div>
+            <div class="metric-value">94 <span class="metric-unit">%</span></div>
+            <div class="metric-delta delta-up">↑ Great streak</div>
+          </div>
+        </div>
+        <div class="upcoming-section">
+          <h4>Upcoming appointment</h4>
+          <div class="appointment-card">
+            <div class="appt-date-block">
+              <div class="appt-month">JUN</div>
+              <div class="appt-day">18</div>
+            </div>
+            <div class="appt-info">
+              <h5>Dr. Müller — Follow-up consultation</h5>
+              <p>10:30 AM · Video call · 30 minutes</p>
+            </div>
+            <span class="appt-badge">Confirmed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. MEDICAL FORM -->
+  <p class="section-title">03 — Medical Intake Form</p>
+  <div class="med-form-wrap">
+    <div class="med-form-header">
+      <div class="form-header-icon">🩺</div>
+      <div>
+        <p style="font-size:14px;font-weight:600">Medical history questionnaire</p>
+        <p style="font-size:12px;color:var(--text-2)">For your GoLighter consultation — this is confidential</p>
+      </div>
+    </div>
+    <div class="med-form-body">
+      <div class="alert-box">
+        <span class="alert-icon">⚠</span>
+        <span>Your answers go directly to your assigned doctor and are protected under German medical confidentiality law (ärztliche Schweigepflicht).</span>
+      </div>
+
+      <p style="font-size:13px;font-weight:600;margin-bottom:.75rem">Which symptoms are you experiencing? <span style="color:var(--text-3);font-weight:400">(select all that apply)</span></p>
+      <div class="choice-grid">
+        <div class="choice-card selected">
+          <div class="choice-icon">⚖️</div>
+          Weight gain
+        </div>
+        <div class="choice-card selected">
+          <div class="choice-icon">😴</div>
+          Low energy
+        </div>
+        <div class="choice-card">
+          <div class="choice-icon">😰</div>
+          Mood changes
+        </div>
+        <div class="choice-card">
+          <div class="choice-icon">🫀</div>
+          Palpitations
+        </div>
+      </div>
+
+      <div class="slider-group">
+        <label>
+          How would you rate your energy level?
+          <span style="color:var(--teal-400);font-weight:600">4 / 10</span>
+        </label>
+        <input type="range" min="1" max="10" value="4" />
+        <div class="slider-marks">
+          <span>Very low</span>
+          <span>Moderate</span>
+          <span>High</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Height (cm)</label>
+          <input type="number" value="168" />
+        </div>
+        <div class="form-group">
+          <label>Current weight (kg)</label>
+          <input type="number" value="77.6" />
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-ghost">Save for later</button>
+      <button class="btn-primary">Submit to doctor →</button>
+    </div>
+  </div>
+
+  <!-- 4. CHECKOUT JOURNEY -->
+  <p class="section-title">04 — Checkout Journey</p>
+  <div class="checkout-wrap">
+    <div class="checkout-layout">
+      <div class="checkout-main">
+        <p class="checkout-section-head">Payment method</p>
+        <div class="payment-methods">
+          <div class="pm-option selected">💳 Card</div>
+          <div class="pm-option">🏦 SEPA</div>
+          <div class="pm-option">📱 PayPal</div>
+        </div>
+        <div class="card-number-field">
+          <span>•••• •••• •••• 4242</span>
+          <div class="card-brands">
+            <span class="brand-pill">VISA</span>
+            <span class="brand-pill">MC</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Expiry date</label>
+            <input type="text" value="09 / 27" />
+          </div>
+          <div class="form-group">
+            <label>CVV</label>
+            <input type="password" value="···" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:1rem">
+          <label>Name on card</label>
+          <input type="text" value="Maria Hofmann" />
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;padding:11px">
+          🔒 Complete purchase — €49.99/month
+        </button>
+      </div>
+      <div class="checkout-sidebar">
+        <p class="checkout-section-head">Order summary</p>
+        <div class="order-line">
+          <span class="label">GoSpring – Weight Management</span>
+          <span>€49.99</span>
+        </div>
+        <div class="order-line">
+          <span class="label">Initial consultation</span>
+          <span style="color:var(--teal-400)">Free</span>
+        </div>
+        <div class="order-line">
+          <span class="label">Prescription service</span>
+          <span style="color:var(--teal-400)">Included</span>
+        </div>
+        <div class="order-line">
+          <span class="label">VAT (19%)</span>
+          <span>€7.98</span>
+        </div>
+        <div class="order-total">
+          <span>Total today</span>
+          <span>€49.99</span>
+        </div>
+        <div class="trust-signals">
+          <div class="trust-item"><span class="trust-icon">🔒</span> SSL-encrypted payment</div>
+          <div class="trust-item"><span class="trust-icon">🇩🇪</span> Data stored in Germany</div>
+          <div class="trust-item"><span class="trust-icon">↩</span> Cancel anytime</div>
+          <div class="trust-item"><span class="trust-icon">👨‍⚕️</span> Licensed German doctors</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. PRODUCT PAGE -->
+  <p class="section-title">05 — Product Page</p>
+  <div class="product-wrap">
+    <div class="product-layout">
+      <div class="product-image-area">
+        <div style="position:relative">
+          <div class="product-mock-image">
+            <span class="product-label">New formula</span>
+            <span style="font-size:32px">💊</span>
+            <p style="font-size:10px;color:var(--teal-600);font-weight:600;text-align:center;padding:0 8px">GoLighter<br>Capsules 60×</p>
+          </div>
+          <div class="product-image-dots" style="left:50%;transform:translateX(-50%)">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="product-category">Weight management</p>
+        <h2 class="product-name">GoLighter Premium<br>90-day programme</h2>
+        <div class="rating-row">
+          <span class="stars">★★★★★</span>
+          <span class="rating-label">4.8 · 1,204 reviews</span>
+        </div>
+        <p class="product-desc">Clinically supervised weight loss programme combining telemedicine consultations, personalised prescriptions, and ongoing doctor support — made in Germany.</p>
+        <div class="product-features">
+          <div class="feature-row"><div class="feature-check">✓</div> Monthly check-in with a licensed doctor</div>
+          <div class="feature-row"><div class="feature-check">✓</div> Prescription delivered to your pharmacy</div>
+          <div class="feature-row"><div class="feature-check">✓</div> Personalised nutrition plan</div>
+          <div class="feature-row"><div class="feature-check">✓</div> 24/7 medical messaging support</div>
+        </div>
+        <div class="price-row">
+          <span class="price-current">€49.99</span>
+          <span class="price-period">/month</span>
+          <span class="price-old">€79.99</span>
+        </div>
+        <button class="add-to-cart">🛒 Start your programme</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TYPESCRIPT -->
+  <p class="section-title">06 — TypeScript · Clean typed interfaces</p>
+  <div class="ts-block">
+    <div class="ts-header">
+      <div class="ts-header-left">
+        <div class="window-dot wd-red"></div>
+        <div class="window-dot wd-yellow"></div>
+        <div class="window-dot wd-green"></div>
+        <span class="ts-filename">PatientOnboarding.tsx</span>
+      </div>
+      <span class="ts-badge">TypeScript</span>
+    </div>
+    <div class="ts-code">
+      <span class="ts-comment">// Strict typing for patient data — no any, no surprises</span><br>
+      <span class="ts-keyword">interface</span> <span class="ts-type">Patient</span> {<br>
+      &nbsp;&nbsp;<span class="ts-prop">id</span>: <span class="ts-type">string</span><br>
+      &nbsp;&nbsp;<span class="ts-prop">firstName</span>: <span class="ts-type">string</span><br>
+      &nbsp;&nbsp;<span class="ts-prop">dateOfBirth</span>: <span class="ts-type">Date</span><br>
+      &nbsp;&nbsp;<span class="ts-prop">status</span>: <span class="ts-string">'onboarding'</span> | <span class="ts-string">'active'</span> | <span class="ts-string">'paused'</span><br>
+      &nbsp;&nbsp;<span class="ts-prop">programmeId</span>?: <span class="ts-type">string</span><br>
+      }<br><br>
+      <span class="ts-keyword">interface</span> <span class="ts-type">OnboardingStep</span> {<br>
+      &nbsp;&nbsp;<span class="ts-prop">id</span>: <span class="ts-type">number</span><br>
+      &nbsp;&nbsp;<span class="ts-prop">label</span>: <span class="ts-type">string</span><br>
+      &nbsp;&nbsp;<span class="ts-prop">isComplete</span>: <span class="ts-type">boolean</span><br>
+      &nbsp;&nbsp;<span class="ts-prop">validate</span>: (<span class="ts-prop">data</span>: <span class="ts-type">Partial</span>&lt;<span class="ts-type">Patient</span>&gt;) <span class="ts-keyword">=&gt;</span> <span class="ts-type">boolean</span><br>
+      }<br><br>
+      <span class="ts-keyword">const</span> <span class="ts-func">useOnboarding</span> = (<span class="ts-prop">patientId</span>: <span class="ts-type">string</span>) <span class="ts-keyword">=&gt;</span> {<br>
+      &nbsp;&nbsp;<span class="ts-keyword">const</span> [step, setStep] = useState&lt;<span class="ts-type">number</span>&gt;(<span class="ts-num">1</span>)<br>
+      &nbsp;&nbsp;<span class="ts-keyword">const</span> [data, setData] = useState&lt;<span class="ts-type">Partial</span>&lt;<span class="ts-type">Patient</span>&gt;&gt;({})<br><br>
+      &nbsp;&nbsp;<span class="ts-keyword">const</span> <span class="ts-func">advance</span> = (<span class="ts-prop">stepData</span>: <span class="ts-type">Partial</span>&lt;<span class="ts-type">Patient</span>&gt;): <span class="ts-type">void</span> <span class="ts-keyword">=&gt;</span> {<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;setData(prev <span class="ts-keyword">=&gt;</span> ({ ...prev, ...stepData }))<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;setStep(prev <span class="ts-keyword">=&gt;</span> prev + <span class="ts-num">1</span>)<br>
+      &nbsp;&nbsp;}<br><br>
+      &nbsp;&nbsp;<span class="ts-keyword">return</span> { step, data, advance }<br>
+      }
+    </div>
+  </div>
+
+  <!-- GIT & CLEAN CODE -->
+  <div class="grid-2">
+    <div>
+      <p class="section-title">07 — Git · Commit history</p>
+      <div class="card" style="padding:0">
+        <div class="git-card">
+          <div class="git-row">
+            <div class="git-icon">✨</div>
+            <div>
+              <p class="git-msg">feat(onboarding): add real-time postcode validation</p>
+              <p class="git-meta">Adam Cross · 2 hours ago</p>
+            </div>
+            <span class="git-sha">a3f9c21</span>
+          </div>
+          <div class="git-row">
+            <div class="git-icon">♿</div>
+            <div>
+              <p class="git-msg">fix(a11y): improve focus ring on form inputs</p>
+              <p class="git-meta">Adam Cross · 1 day ago</p>
+            </div>
+            <span class="git-sha">8d12b7e</span>
+          </div>
+          <div class="git-row">
+            <div class="git-icon">⚡</div>
+            <div>
+              <p class="git-msg">perf(dashboard): lazy-load appointment section</p>
+              <p class="git-meta">Adam Cross · 2 days ago</p>
+            </div>
+            <span class="git-sha">c509f44</span>
+          </div>
+          <div class="git-row">
+            <div class="git-icon">🧪</div>
+            <div>
+              <p class="git-msg">test(checkout): add unit tests for VAT calculation</p>
+              <p class="git-meta">Adam Cross · 3 days ago</p>
+            </div>
+            <span class="git-sha">2e87a01</span>
+          </div>
+          <div class="git-row" style="border-bottom:none">
+            <div class="git-icon">🔧</div>
+            <div>
+              <p class="git-msg">chore: configure ESLint + Prettier for project</p>
+              <p class="git-meta">Adam Cross · 4 days ago</p>
+            </div>
+            <span class="git-sha">f110d9c</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="section-title">08 — Accessibility · WCAG 2.1 AA</p>
+      <div class="card" style="padding:0">
+        <div class="a11y-demo">
+          <div class="a11y-row">
+            <div class="a11y-check pass">✓</div>
+            <div><p class="a11y-label">Color contrast ratio 7.2:1</p><p class="a11y-desc">All text meets AA standard</p></div>
+          </div>
+          <div class="a11y-row">
+            <div class="a11y-check pass">✓</div>
+            <div><p class="a11y-label">Keyboard navigation</p><p class="a11y-desc">Full tab order on all form elements</p></div>
+          </div>
+          <div class="a11y-row">
+            <div class="a11y-check pass">✓</div>
+            <div><p class="a11y-label">ARIA labels on all inputs</p><p class="a11y-desc">Screen reader tested with NVDA</p></div>
+          </div>
+          <div class="a11y-row">
+            <div class="a11y-check pass">✓</div>
+            <div><p class="a11y-label">Error messages linked to inputs</p><p class="a11y-desc">Via aria-describedby</p></div>
+          </div>
+          <div class="a11y-row">
+            <div class="a11y-check warn">!</div>
+            <div><p class="a11y-label">Reduced motion</p><p class="a11y-desc">prefers-reduced-motion respected — in progress</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESPONSIVE -->
+  <p class="section-title">09 — Responsive · Mobile-first layout</p>
+  <div class="card" style="padding:0;margin-bottom:2rem">
+    <div class="breakpoint-demo">
+      <!-- Desktop -->
+      <div style="flex:3">
+        <div class="bp-frame">
+          <div class="bp-bar"><div class="bp-dot"></div><div class="bp-dot"></div><div class="bp-dot"></div></div>
+          <div class="bp-content" style="display:grid;grid-template-columns:80px 1fr;gap:4px;padding:8px">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div class="bp-row" style="height:6px"></div>
+              <div class="bp-row" style="height:6px"></div>
+              <div class="bp-row" style="height:6px"></div>
+              <div class="bp-row" style="height:6px"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div class="bp-row" style="height:6px;background:var(--teal-50)"></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px">
+                <div class="bp-row" style="height:32px;background:var(--surface-2);border-radius:4px"></div>
+                <div class="bp-row" style="height:32px;background:var(--surface-2);border-radius:4px"></div>
+                <div class="bp-row" style="height:32px;background:var(--surface-2);border-radius:4px"></div>
+              </div>
+              <div class="bp-row"></div>
+              <div class="bp-row" style="width:80%"></div>
+            </div>
+          </div>
+        </div>
+        <p class="bp-label">Desktop ≥ 1024px</p>
+      </div>
+      <!-- Tablet -->
+      <div style="flex:2">
+        <div class="bp-frame">
+          <div class="bp-bar"><div class="bp-dot"></div><div class="bp-dot"></div><div class="bp-dot"></div></div>
+          <div class="bp-content" style="display:flex;flex-direction:column;gap:4px">
+            <div class="bp-row" style="height:6px;background:var(--teal-50)"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+              <div class="bp-row" style="height:28px;background:var(--surface-2);border-radius:4px"></div>
+              <div class="bp-row" style="height:28px;background:var(--surface-2);border-radius:4px"></div>
+            </div>
+            <div class="bp-row"></div>
+            <div class="bp-row" style="width:70%"></div>
+            <div class="bp-row" style="width:60%"></div>
+          </div>
+        </div>
+        <p class="bp-label">Tablet 768–1023px</p>
+      </div>
+      <!-- Mobile -->
+      <div style="flex:1">
+        <div class="bp-frame" style="border-radius:8px">
+          <div class="bp-bar" style="height:20px"><div class="bp-dot" style="width:4px;height:4px"></div></div>
+          <div class="bp-content" style="display:flex;flex-direction:column;gap:3px">
+            <div class="bp-row" style="background:var(--teal-50)"></div>
+            <div class="bp-row" style="height:22px;background:var(--surface-2);border-radius:3px"></div>
+            <div class="bp-row"></div>
+            <div class="bp-row" style="width:80%"></div>
+            <div class="bp-row" style="background:var(--teal-400);height:18px;border-radius:3px"></div>
+          </div>
+        </div>
+        <p class="bp-label">Mobile &lt;768px</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER CTA -->
+  <div class="footer-strip">
+    <div>
+      <h4>Ready to build digital health products that matter</h4>
+      <p>All demos above are fully responsive, accessible, and written with clean, typed code.</p>
+    </div>
+    <div class="footer-cta-group">
+      <button class="btn-ghost" onclick="window.open('https://github.com/TheAdmanCross/wellsterheath-demo', '_blank')">View source code</button>
+      <button class="btn-primary" onclick="window.location.href='mailto:contact@wellsterhealth.com'">Contact Us →</button>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  document.querySelectorAll('.choice-card').forEach(card => {
+    card.addEventListener('click', () => {
+      card.classList.toggle('selected')
+    })
+  })
+
+  document.querySelectorAll('.pm-option').forEach(option => {
+    option.addEventListener('click', () => {
+      document.querySelectorAll('.pm-option').forEach(o => o.classList.remove('selected'))
+      option.classList.add('selected')
+    })
+  })
+
+  const slider = document.querySelector('.slider-group input[type=range]')
+  const sliderLabel = document.querySelector('.slider-group label span')
+  if (slider && sliderLabel) {
+    slider.addEventListener('input', (e) => {
+      sliderLabel.textContent = `${e.target.value} / 10`
+    })
+  }
+
+  document.querySelectorAll('.form-group input, .form-group select').forEach(el => {
+    el.addEventListener('focus', () => el.style.outline = '2px solid #1D9E75')
+    el.addEventListener('blur', () => el.style.outline = '')
+  })
+</script>
+
+</body>
+</html>
